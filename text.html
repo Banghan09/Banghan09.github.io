@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Ucapan Sayang Buat Kamu</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #ffe0e6, #ffc2d1);
+      overflow: hidden;
+      font-family: 'Comic Sans MS', cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      z-index: 10;
+      max-width: 400px;
+    }
+
+    .typing {
+      font-size: 1.3em;
+      color: #ff5e78;
+      min-height: 60px;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff5e78;
+      animation: fall 5s linear infinite;
+      font-size: 24px;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .character {
+      width: 150px;
+      height: auto;
+      margin-bottom: 10px;
+      animation: float 2s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #ff5e78;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #e04a63;
+    }
+
+    .music-control {
+      margin-top: 10px;
+      font-size: 0.9em;
+      color: #555;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <img src="karakter.gif" alt="Karakter Lucu" class="character">
+    <div class="typing" id="typing"></div>
+    <button onclick="window.location.href='https://wa.me/628XXXXXXXXX?text=Iya%20aku%20juga%20sayang%20kamu'">
+      Aku juga sayang kamu 💌
+    </button>
+    <div class="music-control" onclick="toggleMusic()">🎵 Musik: <span id="musicStatus">On</span></div>
+  </div>
+
+  <!-- Musik -->
+  <audio id="bgm" autoplay loop>
+    <source src="musik.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    const message = "Hai kamu...\nAku sayang kamu 😳❤️\nTapi aku malu ngomong langsung 😅";
+    const typingEl = document.getElementById("typing");
+    let idx = 0;
+
+    function type() {
+      if (idx < message.length) {
+        typingEl.innerHTML += message.charAt(idx) === '\n' ? '<br>' : message.charAt(idx);
+        idx++;
+        setTimeout(type, 60);
+      }
+    }
+    type();
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 3 + Math.random() * 2 + "s";
+      heart.innerText = "❤️";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 300);
+
+    const bgm = document.getElementById("bgm");
+    const statusEl = document.getElementById("musicStatus");
+
+    function toggleMusic() {
+      if (bgm.paused) {
+        bgm.play();
+        statusEl.textContent = "On";
+      } else {
+        bgm.pause();
+        statusEl.textContent = "Off";
+      }
+    }
+  </script>
+
+</body>
+</html>
